@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易网页浏览器</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        .toolbar { padding: 10px; background: #f0f0f0; display: flex; gap: 10px; border-bottom: 1px solid #ccc; }
+        input { flex-grow: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 8px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        iframe { flex-grow: 1; border: none; width: 100%; }
+        .note { font-size: 12px; color: #666; padding: 5px 10px; background: #fff3cd; }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <input type="text" id="urlInput" placeholder="输入网址 (例如: https://www.wikipedia.org)">
+    <button onclick="loadUrl()">访问</button>
+</div>
+
+<div class="note">
+    注意：部分网站（如百度、谷歌）因安全策略禁止在框架内打开，若无法显示属于正常现象。
+</div>
+
+<iframe id="browserFrame" src="about:blank"></iframe>
+
+<script>
+    function loadUrl() {
+        let url = document.getElementById('urlInput').value.trim();
+        
+        // 如果用户没写 http:// 或 https://，自动加上
+        if (url && !/^https?:\/\//i.test(url)) {
+            url = 'https://' + url;
+        }
+        
+        if (url) {
+            document.getElementById('browserFrame').src = url;
+        } else {
+            alert("请输入有效的网址");
+        }
+    }
+
+    // 回车键触发
+    document.getElementById('urlInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            loadUrl();
+        }
+    });
+</script>
+
+</body>
+</html>
